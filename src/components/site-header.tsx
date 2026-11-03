@@ -17,18 +17,18 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="glass-nav sticky top-0 z-50 border-b border-border/35">
-      <div className="section-container flex h-20 items-center justify-between">
-        <Link href="/" className="flex items-center">
+    <header className="glass-nav sticky top-0 z-50 border-b border-navy/10">
+      <div className="section-container flex h-[4.5rem] items-center justify-between">
+        <Link href="/" className="flex min-h-11 items-center" aria-label="Muhammad Daffa Alfiannoor home">
           <Image src="/logo.svg" alt="aL. Logo" width={50} height={30} priority />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-9">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex lg:gap-9">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-text hover:text-navy transition-colors"
+              className="relative py-3 text-sm font-medium text-text transition-colors after:absolute after:bottom-1 after:left-0 after:h-px after:w-0 after:bg-teal after:transition-all hover:text-navy hover:after:w-full"
             >
               {link.label}
             </Link>
@@ -38,7 +38,7 @@ export function SiteHeader() {
         <div className="hidden md:block">
           <Link
             href="#contact"
-            className="inline-flex items-center justify-center bg-navy hover:bg-navy/90 text-white text-sm font-medium px-6 h-9 rounded-lg transition-colors"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-navy px-5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-navy-dark"
           >
             Contact Me
           </Link>
@@ -50,22 +50,22 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Menu"
-                className="md:hidden"
+                aria-label="Open navigation menu"
+                className="h-11 w-11 md:hidden"
               />
             }
           >
             <Menu className="h-6 w-6 text-navy" />
           </SheetTrigger>
-          <SheetContent side="right" className="w-[280px] bg-card border-border">
-            <div className="flex flex-col gap-8 mt-8">
+          <SheetContent side="right" className="w-[min(88vw,340px)] border-border bg-card">
+            <div className="mt-8 flex flex-col gap-3">
               {navLinks.map((link) => (
                 <SheetClose
                   key={link.href}
                   render={
                     <Link
                       href={link.href}
-                      className="text-lg font-medium text-navy hover:text-teal transition-colors"
+                      className="flex min-h-12 items-center rounded-lg px-3 text-lg font-medium text-navy transition-colors hover:bg-soft hover:text-teal"
                     />
                   }
                 >
@@ -76,11 +76,11 @@ export function SiteHeader() {
                 render={
                   <Link
                     href="#contact"
-                    className="inline-flex items-center justify-center bg-navy hover:bg-navy/90 text-white text-base font-medium w-full py-3 rounded-lg transition-colors"
+                    className="mt-4 inline-flex min-h-12 items-center justify-center rounded-lg bg-navy px-4 text-base font-semibold text-white transition-colors hover:bg-navy-dark"
                   />
                 }
               >
-                Hire Me
+                Contact Me
               </SheetClose>
             </div>
           </SheetContent>

@@ -1,14 +1,14 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { type ReactNode } from "react";
 
 const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
@@ -16,7 +16,7 @@ const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.1 },
+    transition: { staggerChildren: 0.08, delayChildren: 0.08 },
   },
 };
 
@@ -35,14 +35,16 @@ export function Reveal({
   once = true,
   amount = 0.2,
 }: RevealProps) {
+  const reducedMotion = useReducedMotion();
+
   return (
     <motion.div
       className={className}
       variants={fadeInUp}
-      initial="hidden"
+      initial={reducedMotion ? false : "hidden"}
       whileInView="visible"
       viewport={{ once, amount }}
-      transition={{ delay }}
+      transition={reducedMotion ? { duration: 0 } : { delay }}
     >
       {children}
     </motion.div>
@@ -55,11 +57,13 @@ export function RevealStagger({
   once = true,
   amount = 0.15,
 }: RevealProps) {
+  const reducedMotion = useReducedMotion();
+
   return (
     <motion.div
       className={className}
       variants={staggerContainer}
-      initial="hidden"
+      initial={reducedMotion ? false : "hidden"}
       whileInView="visible"
       viewport={{ once, amount }}
     >

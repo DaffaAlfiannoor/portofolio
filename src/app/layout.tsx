@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,10 +8,16 @@ const inter = Inter({
   display: "swap",
 });
 
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-heading",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Muhammad Daffa Alfiannoor - Data Scientist & ML Engineer",
+  title: "Muhammad Daffa Alfiannoor — Data Scientist & ML Engineer",
   description:
-    "Transforming complex data into actionable insights. Leveraging statistical rigor and machine learning to build intelligent systems.",
+    "A data science and machine learning portfolio focused on turning complex data into useful, deployable intelligence.",
 };
 
 export default function RootLayout({
@@ -21,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} antialiased font-sans`} suppressHydrationWarning>
+      <body className={`${inter.variable} ${spaceGrotesk.variable} min-h-screen antialiased font-sans`} suppressHydrationWarning>
         {children}
       </body>
     </html>

@@ -20,6 +20,10 @@
 # production
 /build
 
+# local Claude and agent configuration
+/.agents/
+/.claude/
+
 # misc
 .DS_Store
 *.pem

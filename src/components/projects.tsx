@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Reveal, RevealStagger, RevealItem } from "@/components/reveal";
@@ -10,74 +10,82 @@ import { projectsData } from "@/data/portfolio";
 
 export function Projects() {
   return (
-    <section id="work" className="bg-card py-24 md:py-32">
-      <div className="section-container text-center">
-        <Reveal>
-          <h2 className="section-title">{projectsData.title}</h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="section-subtitle">{projectsData.subtitle}</p>
-        </Reveal>
+    <section id="work" className="bg-card py-20 sm:py-24 md:py-32">
+      <div className="section-container">
+        <div className="section-heading">
+          <Reveal>
+            <div>
+              <p className="section-kicker">Selected work</p>
+              <h2 className="section-title">{projectsData.title}</h2>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="section-subtitle max-w-md md:mb-1">{projectsData.subtitle}</p>
+          </Reveal>
+        </div>
 
-        <RevealStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
-          {projectsData.projects.map((project) => (
-            <RevealItem key={project.title}>
-              <Card className="overflow-hidden border border-border/25 bg-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
-                <div className="relative aspect-[387/218] bg-[#E5E2E1] group overflow-hidden">
+        <RevealStagger className="grid gap-6 lg:grid-cols-2">
+          {projectsData.projects.map((project, index) => {
+            const isExternal = project.href?.startsWith("http") ?? false;
+            const projectHref = project.href || "#contact";
+            const isFeatured = index === 0;
+
+            return (
+              <RevealItem key={project.title} className={isFeatured ? "lg:col-span-2" : ""}>
+                <Card
+                  className={`elevated-card group h-full overflow-hidden rounded-2xl border border-navy/10 bg-bg py-0 hover:border-teal/35 ${
+                    isFeatured ? "lg:grid lg:grid-cols-[1.08fr_0.92fr]" : "flex"
+                  }`}
+                >
+                  <div className={`relative overflow-hidden bg-[#e5e2e1] ${isFeatured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[380px]" : "aspect-[16/9]"}`}>
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      sizes={isFeatured ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 100vw, 46vw"}
                     />
-                    <div className="absolute inset-0 bg-navy/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <Link
-                        href={project.href || "#contact"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bg-navy text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-navy/90 transition-colors"
-                      >
-                        View Case Study
-                      </Link>
-                    </div>
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent opacity-70" />
+                    {isFeatured && (
+                      <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-navy backdrop-blur-sm">
+                        Featured project
+                      </span>
+                    )}
                   </div>
 
-                <CardContent className="p-6 flex flex-col flex-1">
-                  <h3 className="text-xl font-bold text-navy leading-tight mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-text leading-relaxed mb-4">
-                    {project.description}
-                  </p>
+                  <CardContent className={`flex flex-1 flex-col p-6 sm:p-8 ${isFeatured ? "lg:justify-center lg:p-10" : ""}`}>
+                    <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-teal">{isFeatured ? "Health intelligence" : "Case study"}</p>
+                    <h3 className={`${isFeatured ? "text-2xl sm:text-3xl" : "text-xl"} font-bold leading-tight tracking-[-0.03em] text-navy`}>
+                      {project.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-6 text-text sm:text-base">{project.description}</p>
 
-                  {project.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mb-5">
+                    <div className="mt-5 flex flex-wrap gap-2">
                       {project.tags.map((tag) => (
                         <Badge
                           key={tag}
                           variant="secondary"
-                          className="bg-tag text-navy-dark hover:bg-tag/90 font-semibold text-xs rounded-xl px-3 py-1"
+                          className="rounded-full bg-tag/70 px-2.5 py-1 text-[11px] font-semibold text-navy-dark"
                         >
                           {tag}
                         </Badge>
                       ))}
                     </div>
-                  )}
 
-                  <Link
-                      href={project.href || "#contact"}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-teal hover:gap-3 transition-all group"
+                    <Link
+                      href={projectHref}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className="group/link mt-7 inline-flex min-h-10 w-fit items-center gap-2 text-sm font-semibold text-teal transition-colors hover:text-navy"
                     >
                       View Case Study
-                      <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
                     </Link>
-                </CardContent>
-              </Card>
-            </RevealItem>
-          ))}
+                  </CardContent>
+                </Card>
+              </RevealItem>
+            );
+          })}
         </RevealStagger>
       </div>
     </section>
