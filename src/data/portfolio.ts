@@ -150,6 +150,24 @@ export const projectsData = {
       href: "https://github.com/DaffaAlfiannoor/VitaCheck",
     },
     {
+      title: "F1 Podium Prediction",
+      description:
+        "Predicts Formula 1 podium finishes from pre-race data only. Leakage-safe pipeline with rolling driver/constructor form, target encoding and a time-ordered split; logistic regression, XGBoost and a shallow neural network reach ~0.70 test PR-AUC, well above the grid-position baseline.",
+      image: "/images/project-f1-prediction.png",
+      tags: [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "XGBoost",
+        "TensorFlow",
+        "Target Encoding",
+        "Matplotlib",
+        "PR-AUC",
+      ],
+      href: "https://github.com/DaffaAlfiannoor/F1-Prediction",
+    },
+    {
       title: "RumahKarir",
       description:
         "Identifying Competency Gaps and Personalizing Career Development Plans.",
