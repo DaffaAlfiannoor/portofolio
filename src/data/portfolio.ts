@@ -28,6 +28,7 @@ export type Project = {
   tags: string[];
   href?: string;
   comingSoon?: boolean;
+  category?: string;
 };
 
 export type Certificate = {
@@ -130,6 +131,44 @@ export const projectsData = {
     "A showcase of recent projects blending robust engineering with refined design.",
   projects: [
     {
+      title: "Customer Retention Risk",
+      description:
+        "This end-to-end Customer Engagement Dashboard is built for a gym and private coaching business. It segments customers into three groups (Active, Need Attention, and At Risk) based on how they attend sessions, reschedule, and use their packages. A Generative AI feature also prepares a draft summary of each customer's condition and a follow-up message, which admins can check and refine before using them.",
+      category: "Capstone project",
+      image: "/images/customer-retention-risk.png",
+      tags: [
+        "Python",
+        "Pandas",
+        "Scikit-learn",
+        "Logistic Regression",
+        "Generative AI",
+        "React",
+        "Vite",
+        "Streamlit",
+        "SQLite",
+      ],
+      href: "https://gymnasyum-pulse.netlify.app",
+    },
+    {
+      title: "ThermoGuard — Industrial Sensor Anomaly Detection",
+      description:
+        "This project applies semi-supervised anomaly detection to industrial machine temperature data recorded every 5 minutes. An Isolation Forest baseline and an LSTM Autoencoder are built on the same causal features, learn solely from normal operating data, and follow strict rules to prevent data leakage. To reduce false alarms, the status switches from NORMAL to WARNING only after the threshold is exceeded 3 times in a row (15 minutes). A Streamlit dashboard replays the test data using the saved models.",
+      image: "/images/anomaly-detection.png",
+      tags: [
+        "Python",
+        "Scikit-learn",
+        "Isolation Forest",
+        "LSTM Autoencoder",
+        "TensorFlow",
+        "Keras",
+        "Streamlit",
+        "Time Series",
+        "Pandas",
+        "NumPy",
+      ],
+      href: "https://github.com/DaffaAlfiannoor/anomaly-detection",
+    },
+    {
       title: "VitaCheck",
       description:
         "Lack of accessible, initial health screening tools for remote patients.",
@@ -171,6 +210,7 @@ export const projectsData = {
       title: "RumahKarir",
       description:
         "Identifying Competency Gaps and Personalizing Career Development Plans.",
+      category: "Capstone project",
       image: "/images/project-ds-capstone.jpg",
       tags: [
         "Python",

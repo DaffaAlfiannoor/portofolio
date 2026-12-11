@@ -54,7 +54,7 @@ export function Projects() {
                   </div>
 
                   <CardContent className={`flex flex-1 flex-col p-6 sm:p-8 ${isFeatured ? "lg:justify-center lg:p-10" : ""}`}>
-                    <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-teal">{isFeatured ? "Health intelligence" : "Case study"}</p>
+                    <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-teal">{project.category ?? "Case study"}</p>
                     <h3 className={`${isFeatured ? "text-2xl sm:text-3xl" : "text-xl"} font-bold leading-tight tracking-[-0.03em] text-navy`}>
                       {project.title}
                     </h3>
