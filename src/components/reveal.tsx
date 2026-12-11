@@ -54,8 +54,6 @@ export function Reveal({
 export function RevealStagger({
   children,
   className,
-  once = true,
-  amount = 0.15,
 }: RevealProps) {
   const reducedMotion = useReducedMotion();
 
@@ -64,8 +62,7 @@ export function RevealStagger({
       className={className}
       variants={staggerContainer}
       initial={reducedMotion ? false : "hidden"}
-      whileInView="visible"
-      viewport={{ once, amount }}
+      animate="visible"
     >
       {children}
     </motion.div>
